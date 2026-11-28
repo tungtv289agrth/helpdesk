@@ -8,10 +8,10 @@
       </div>
       <span
         v-if="status?.state === 'pending'"
-        class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700"
+        class="rounded-4 bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700"
         >{{ __("Đang chờ xác thực") }}</span
       >
-      <span v-else class="rounded bg-gray-100 px-2 py-0.5 text-xs font-medium text-ink-gray-6"
+      <span v-else class="rounded-4 bg-gray-100 px-2 py-0.5 text-xs font-medium text-ink-gray-6"
         >{{ __("Chưa đăng ký") }}</span
       >
     </div>
@@ -19,7 +19,7 @@
     <!-- QR — hiện cho cả not_connected và pending (chỉ popup mới hiện mã) -->
     <div v-if="status?.state === 'not_connected' || status?.state === 'pending'" class="mt-3">
       <div class="mt-3 flex gap-3">
-        <div class="shrink-0 rounded border border-outline-gray-2 bg-surface-white p-1">
+        <div class="shrink-0 rounded-4 border border-outline-gray-2 bg-surface-white p-1">
           <img :src="status.qr_url" alt="QR" class="h-24 w-24 object-contain" />
         </div>
         <div class="flex flex-col justify-center gap-1 text-p-xs text-ink-gray-7">
@@ -48,14 +48,14 @@
       <template #body-content>
         <div class="py-2">
           <!-- Hướng dẫn 3 bước rõ ràng -->
-          <div class="rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-3">
+          <div class="rounded-6 border border-outline-gray-2 bg-surface-gray-1 p-3">
             <p class="text-p-sm text-ink-gray-7">{{ __("Nhập mã 6 số bên dưới gửi vào Zalo cho Bot để xác thực") }}</p>
           </div>
 
           <!-- Mã lớn -->
-          <div class="mt-4 rounded-xl border border-outline-gray-2 bg-surface-white p-4 text-center">
+          <div class="mt-4 rounded-7 border border-outline-gray-2 bg-surface-white p-4 text-center">
             <p class="text-xs font-medium uppercase tracking-widest text-ink-gray-5">{{ __("Mã của bạn") }}</p>
-            <p class="mt-2 select-all font-mono text-5xl font-extrabold tracking-[0.25em] text-ink-gray-9">{{ status?.code || "------" }}</p>
+            <p class="mt-2 select-all font-mono text-4xl font-extrabold tracking-[0.25em] text-ink-gray-9">{{ status?.code || "------" }}</p>
             <div class="mt-3 flex items-center justify-center gap-2">
               <span
                 class="rounded-full px-2.5 py-1 text-xs font-medium"

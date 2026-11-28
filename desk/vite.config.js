@@ -1,3 +1,4 @@
+import frameworkUI from "@framework/ui/vite";
 import vue from "@vitejs/plugin-vue";
 import vueJsx from "@vitejs/plugin-vue-jsx";
 import path from "path";
@@ -46,6 +47,7 @@ export default defineConfig(async ({ mode }) => {
           },
         },
       }),
+      frameworkUI(),
 
       vue(),
       vueJsx(),
@@ -106,20 +108,17 @@ export default defineConfig(async ({ mode }) => {
       alias: {
         "@": path.resolve(__dirname, "src"),
         "tailwind.config.js": path.resolve(__dirname, "tailwind.config.js"),
-        // The linked @framework/ui (apps/frappe/ui) source may import
-        // packages it only declares as peer deps (vue, vue-router,
-        // reka-ui, @vueuse/core). Rollup resolves relative to the
-        // importer, so it never sees desk's copies and the production
-        // build fails with "failed to resolve import". Pin these to
-        // desk's installed copies so both local dev and `bench build`
-        // resolve (and dedupe to) a single copy. Logic of the linked
-        // code is untouched.
-        ...Object.fromEntries(
-          ["vue", "vue-router", "reka-ui", "@vueuse/core"].map((pkg) => [
-            pkg,
-            path.resolve(__dirname, "node_modules", ...pkg.split("/")),
-          ])
+        // @framework/ui still imports the `frappe-ui/editor-style.css` subpath,
+        // dropped in frappe-ui 1.0.0-beta.63 (the editor entrypoint pulls its
+        // own stylesheet now). Point it at the real file until frappe drops it.
+        "frappe-ui/editor-style.css": path.resolve(
+          __dirname,
+          "node_modules/frappe-ui/src/molecules/editor/style.css"
         ),
+        // Bare imports from the linked @framework/ui source (vue, frappe-ui,
+        // @codemirror/*, …) resolve back to desk's node_modules via
+        // frameworkUI() above — no per-package aliases needed. These local
+        // frappe-ui aliases only activate in dev with a sibling checkout.
         ...localFrappeUIAliases,
       },
       // frappe-ui is served from source (excluded from optimizeDeps) and the

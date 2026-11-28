@@ -111,7 +111,6 @@ import { __ } from "@/translation";
 import { Link, StarRating } from "@/components";
 import { TemplateOption } from "@/utils";
 import {
-  Autocomplete,
   Button,
   DatePicker,
   DateRangePicker,
@@ -120,6 +119,7 @@ import {
   Dropdown,
   FormControl,
 } from "frappe-ui";
+import { Autocomplete } from "@/components";
 import { computed, h, ref } from "vue";
 import GroupIcon from "~icons/lucide/group";
 import UnGroupIcon from "~icons/lucide/ungroup";

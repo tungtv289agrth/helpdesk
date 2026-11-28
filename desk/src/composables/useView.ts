@@ -9,9 +9,9 @@ import {
   call,
   createListResource,
   createResource,
-  FeatherIcon,
   toast,
 } from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { computed, h, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 

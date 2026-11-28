@@ -117,17 +117,15 @@
 import Password from "@/components/Password.vue";
 import SettingsLayoutBase from "@/components/layouts/SettingsLayoutBase.vue";
 import ConfirmDialog from "@/components/ConfirmDialog.vue";
-import {
-  Button,
+import {  Button,
   Checkbox,
   FormControl,
   createDocumentResource,
   toast,
   ErrorMessage,
   createResource,
-  Badge,
-  Autocomplete,
-} from "frappe-ui";
+  Badge,} from "frappe-ui";
+import { Autocomplete } from "@/components";
 import { nextTick, ref, watch } from "vue";
 import { isDocDirty, validateExotel, validateTwilio } from "./utils";
 import { useAuthStore } from "@/stores/auth";

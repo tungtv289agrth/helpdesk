@@ -1,6 +1,6 @@
 <template>
   <router-link
-    class="flex flex-col gap-2 rounded-lg border p-3 border-outline-elevation-2 cursor-pointer hover:shadow-xl"
+    class="flex flex-col gap-2 rounded-6 border p-3 border-outline-elevation-2 cursor-pointer hover:shadow-xl"
     :to="{
       name: 'Articles',
       params: {
@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { FeatherIcon } from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 const props = defineProps({
   category: {
     required: true,

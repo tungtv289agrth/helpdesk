@@ -93,7 +93,7 @@
           :key="savedReply.name"
         >
           <div
-            class="grid grid-cols-12 items-center gap-4 cursor-pointer hover:bg-surface-sidebar rounded"
+            class="grid grid-cols-12 items-center gap-4 cursor-pointer hover:bg-surface-sidebar rounded-4"
           >
             <div
               @click="
@@ -189,11 +189,11 @@ import {
   Button,
   call,
   Dropdown,
-  FeatherIcon,
   LoadingIndicator,
   TextInput,
   toast,
 } from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { storeToRefs } from "pinia";
 import { computed, inject, ref, Ref, watch } from "vue";
 import EmptyState from "@/components/EmptyState.vue";

@@ -46,14 +46,14 @@ import {
 import { useAuthStore } from "@/stores/auth";
 import { useConfigStore } from "@/stores/config";
 import { isCustomerPortal } from "@/utils";
-import { call, toast, useTheme } from "frappe-ui";
+import { call, toast, useColorScheme } from "frappe-ui";
 import {
   GettingStartedBanner,
   IntermediateStepModal,
   minimize,
   TrialBanner,
   useOnboarding,
-} from "frappe-ui/frappe";
+} from "@framework/ui";
 
 import { computed, h, markRaw, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
@@ -84,12 +84,12 @@ const router = useRouter();
 const authStore = useAuthStore();
 const configStore = useConfigStore();
 
-const { currentTheme, toggleTheme } = useTheme();
+const { colorScheme, toggleColorScheme } = useColorScheme();
 
 const themeMenuItem = computed(() => ({
   label: __("Toggle theme"),
-  icon: currentTheme.value === "dark" ? LucideSun : LucideMoon,
-  onClick: () => toggleTheme(),
+  icon: colorScheme.value === "dark" ? LucideSun : LucideMoon,
+  onClick: () => toggleColorScheme(),
 }));
 
 const isFCSite = ref(window.is_fc_site);

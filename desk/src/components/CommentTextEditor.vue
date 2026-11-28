@@ -39,7 +39,7 @@
                   <template #default="{ openFileSelector, uploading }">
                     {{ void (loading = uploading) }}
                     <button
-                      class="flex rounded p-1 text-ink-gray-8 transition-colors focus-within:ring-0 hover:bg-surface-gray-2"
+                      class="flex rounded-4 p-1 text-ink-gray-8 transition-colors focus-within:ring-0 hover:bg-surface-gray-2"
                       @click="openFileSelector()"
                       :disabled="uploading"
                     >
@@ -90,7 +90,7 @@
 <script setup lang="ts">
 import { FileUploader, LoadingIndicator, createResource } from "frappe-ui";
 import { Editor, EditorContent, EditorFixedMenu } from "frappe-ui/editor";
-import { useOnboarding } from "frappe-ui/frappe";
+import { useOnboarding } from "@framework/ui";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 import { AttachmentList } from "@/components/";

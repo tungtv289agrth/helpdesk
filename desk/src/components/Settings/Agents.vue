@@ -54,7 +54,7 @@
           </template>
           <template #item-label="{ item }">
             <button
-              class="group flex text-ink-gray-6 gap-4 w-full justify-between items-center rounded text-base"
+              class="group flex text-ink-gray-6 gap-4 w-full justify-between items-center rounded-4 text-base"
               @click="item.onClick"
             >
               <div class="flex items-center justify-between flex-1">
@@ -110,7 +110,7 @@
           </div>
           <hr class="mt-2" />
           <div v-for="(agent, index) in agents.data" :key="agent.agent_name">
-            <div class="flex items-center justify-between h-14 group rounded">
+            <div class="flex items-center justify-between h-14 group rounded-4">
               <div class="flex items-center gap-x-3 grow">
                 <Avatar
                   :image="agent.user_image"
@@ -184,7 +184,8 @@
 <script setup lang="ts">
 import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
-import { Avatar, Button, call, Dropdown, FeatherIcon, toast } from "frappe-ui";
+import {Avatar, Button, call, Dropdown, toast} from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { h, onUnmounted } from "vue";
 import LucideCheck from "~icons/lucide/check";
 import { activeFilter, useAgents } from "./agents";
@@ -244,7 +245,7 @@ function RoleOption({ active, role, onClick, selected, icon = null }) {
       class: [
         active ? "bg-surface-gray-2" : "text-ink-gray-7",
 
-        "group flex w-full text-ink-gray-8 justify-between items-center rounded-md px-2 py-2 text-sm hover:bg-surface-gray-3",
+        "group flex w-full text-ink-gray-8 justify-between items-center rounded-5 px-2 py-2 text-sm hover:bg-surface-gray-3",
       ],
       onClick: !selected ? onClick : null,
     },

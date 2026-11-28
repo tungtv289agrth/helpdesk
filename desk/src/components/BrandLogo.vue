@@ -9,7 +9,7 @@
     v-else
     :src="defaultLogo"
     alt="Brand Logo"
-    class="h-8 w-8 shrink-0 rounded object-cover"
+    class="h-8 w-8 shrink-0 rounded-4 object-cover"
   />
 </template>
 

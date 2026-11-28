@@ -13,7 +13,7 @@
     <div
       class="sticky top-0 z-10 flex items-center justify-between border-b bg-surface-base px-5 py-2.5"
     >
-      <span class="text-lg-medium">Notifications</span>
+      <span class="text-md-medium">Notifications</span>
       <div>
         <Button
           theme="blue"

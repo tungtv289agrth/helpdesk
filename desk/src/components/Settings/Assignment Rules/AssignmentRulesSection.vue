@@ -7,7 +7,7 @@
   />
   <div
     v-if="props.conditions.length == 0"
-    class="flex p-4 items-center cursor-pointer justify-center gap-2 text-sm border border-outline-gray-2 text-ink-gray-5 rounded-md"
+    class="flex p-4 items-center cursor-pointer justify-center gap-2 text-sm border border-outline-gray-2 text-ink-gray-5 rounded-5"
     @click="
       props.conditions.push(['', '', '']);
       validateAssignmentRule(props.name);
@@ -41,7 +41,8 @@
 import CFConditions from "@/components/conditions-filter/CFConditions.vue";
 import { validateConditions } from "@/utils";
 import { watchDebounced } from "@vueuse/core";
-import { Button, Dropdown, ErrorMessage, FeatherIcon } from "frappe-ui";
+import {Button, Dropdown, ErrorMessage} from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { validateAssignmentRule } from "@/stores/assignmentRules";
 import { __ } from "@/translation";
 

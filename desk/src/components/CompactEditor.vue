@@ -10,7 +10,7 @@
       <template #default>
         <EditorBubbleMenu :items="commentToolbar" />
         <div
-          class="flex items-center overflow-x-auto rounded-t border border-b-0 border-[--surface-gray-2] px-1 py-1"
+          class="flex items-center overflow-x-auto rounded-t-4 border border-b-0 border-[--surface-gray-2] px-1 py-1"
         >
           <div
             v-if="showAttachments"
@@ -23,7 +23,7 @@
               <template #default="{ openFileSelector, uploading }">
                 {{ syncUploadingState(uploading) }}
                 <button
-                  class="flex rounded p-1 text-ink-gray-8 transition-colors hover:bg-surface-gray-3 disabled:opacity-40"
+                  class="flex rounded-4 p-1 text-ink-gray-8 transition-colors hover:bg-surface-gray-3 disabled:opacity-40"
                   :disabled="uploading"
                   @click="openFileSelector()"
                 >
@@ -107,7 +107,7 @@ const extensions = buildEditorExtensions({ extra: props.extensions });
 
 const savedReplyClass = [
   "!prose-sm max-w-full overflow-auto py-1.5 px-3",
-  "rounded-b border border-[--surface-gray-2] bg-surface-gray-2",
+  "rounded-b-4 border border-[--surface-gray-2] bg-surface-gray-2",
   "placeholder-ink-gray-4",
   "hover:border-outline-elevation-2 hover:shadow-sm",
   "focus:bg-surface-base focus:border-outline-gray-4 focus:shadow-sm focus:ring-0",
@@ -117,7 +117,7 @@ const savedReplyClass = [
 
 const emailClass = [
   "!prose-sm max-w-full overflow-auto py-1.5 px-3",
-  "rounded-b border border-[--surface-gray-2] bg-surface-base",
+  "rounded-b-4 border border-[--surface-gray-2] bg-surface-base",
   "placeholder-ink-gray-4",
   "text-ink-gray-8 transition-colors -mt-0.5",
 ];

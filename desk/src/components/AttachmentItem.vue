@@ -23,12 +23,12 @@
         >
           {{ content }}
         </div>
-        <img v-if="isImage" :src="url" class="m-auto rounded border" />
+        <img v-if="isImage" :src="url" class="m-auto rounded-4 border" />
         <video
           v-if="isVideo"
           :src="url"
           controls
-          class="m-auto max-h-[70vh] rounded border"
+          class="m-auto max-h-[70vh] rounded-4 border"
         />
       </template>
     </Dialog>

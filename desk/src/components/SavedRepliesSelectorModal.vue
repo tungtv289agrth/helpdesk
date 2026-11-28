@@ -9,7 +9,7 @@
     <template #default>
       <div class="max-h-[575px]" :style="{ height: 'calc(100vh - 8rem)' }">
         <div class="flex items-center justify-between w-full p-4 pb-2">
-          <div class="text-3xl-semibold">{{ __("Saved Replies") }}</div>
+          <div class="text-2xl-semibold">{{ __("Saved Replies") }}</div>
           <Button
             variant="solid"
             icon-left="lucide-plus"
@@ -77,7 +77,7 @@
             <div
               v-for="template in savedReplyListResource?.data"
               :key="template.name"
-              class="flex h-56 cursor-pointer flex-col gap-2 rounded-lg border p-3 hover:bg-surface-gray-2 relative"
+              class="flex h-56 cursor-pointer flex-col gap-2 rounded-6 border p-3 hover:bg-surface-gray-2 relative"
               @click="onTemplateSelect(template)"
             >
               <div class="text-base-semibold truncate border-b pb-2">
@@ -104,7 +104,7 @@
                   selectedTemplate.name === template.name &&
                   selectedTemplate.isLoading
                 "
-                class="flex items-center justify-center absolute top-0 start-0 w-full h-full bg-surface-gray-10/20 rounded-lg"
+                class="flex items-center justify-center absolute top-0 start-0 w-full h-full bg-surface-gray-10/20 rounded-6"
               >
                 <LoadingIndicator class="size-4" />
               </div>

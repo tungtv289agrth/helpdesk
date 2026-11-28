@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex flex-wrap gap-1 bg-surface-gray-2 p-0.5 border rounded w-full"
+    class="flex flex-wrap gap-1 bg-surface-gray-2 p-0.5 border rounded-4 w-full"
   >
     <Button
       ref="emails"
@@ -28,7 +28,7 @@
         @update:modelValue="onSelect"
       >
         <ComboboxAnchor
-          class="flex h-7 w-full items-center gap-2 rounded px-2 py-1 border border-transparent bg-surface-gray-2 hover:bg-surface-gray-2"
+          class="flex h-7 w-full items-center gap-2 rounded-4 px-2 py-1 border border-transparent bg-surface-gray-2 hover:bg-surface-gray-2"
         >
           <ComboboxInput
             ref="search"
@@ -45,7 +45,7 @@
         </ComboboxAnchor>
         <ComboboxPortal>
           <ComboboxContent
-            class="z-10 mt-1 min-w-48 w-auto max-w-96 bg-surface-elevation-2 overflow-hidden rounded-lg shadow-2xl ring-1 ring-black ring-opacity-5"
+            class="z-10 mt-1 min-w-48 w-auto max-w-96 bg-surface-elevation-2 overflow-hidden rounded-6 shadow-2xl ring-1 ring-black ring-opacity-5"
             position="popper"
             :align="'start'"
             @openAutoFocus.prevent
@@ -53,7 +53,7 @@
           >
             <ComboboxViewport class="max-h-60 overflow-auto p-1.5">
               <ComboboxEmpty
-                class="flex gap-2 rounded px-2 py-1 text-base text-ink-gray-5"
+                class="flex gap-2 rounded-4 px-2 py-1 text-base text-ink-gray-5"
               >
                 Agent not found
               </ComboboxEmpty>
@@ -61,7 +61,7 @@
                 v-for="agent in agentsList"
                 :key="agent.name"
                 :value="agent.name"
-                class="text-base leading-none text-ink-gray-7 rounded flex items-center px-2 py-1 relative select-none data-[highlighted]:outline-none data-[highlighted]:bg-surface-gray-3 cursor-pointer"
+                class="text-base leading-none text-ink-gray-7 rounded-4 flex items-center px-2 py-1 relative select-none data-[highlighted]:outline-none data-[highlighted]:bg-surface-gray-3 cursor-pointer"
               >
                 <UserAvatar class="me-1" :name="agent.agent_name" size="lg" />
                 <div class="flex flex-col gap-1 p-1 text-ink-gray-8">

@@ -11,7 +11,8 @@
 
 <script setup lang="ts">
 import { __ } from "@/translation";
-import { Autocomplete, createResource } from "frappe-ui";
+import { createResource } from "frappe-ui";
+import { Autocomplete } from "@/components";
 import { computed } from "vue";
 
 const props = defineProps<{

@@ -16,7 +16,7 @@
 
       <template #body>
         <div
-          class="mt-2 min-w-40 divide-y divide-outline-elevation-2 rounded-lg bg-surface-elevation-2 shadow-2xl ring-1 ring-black ring-opacity-5 focus:outline-none"
+          class="mt-2 min-w-40 divide-y divide-outline-elevation-2 rounded-6 bg-surface-elevation-2 shadow-2xl ring-1 ring-black ring-opacity-5 focus:outline-none"
           :class="{
             'mt-2': ['bottom', 'left', 'right'].includes(placement),
             'ms-2': placement == 'right-start',
@@ -53,7 +53,7 @@
                     v-else
                     :class="[
                       active ? 'bg-surface-gray-3' : 'text-ink-gray-6',
-                      'group flex h-7 w-full items-center rounded px-2 text-base',
+                      'group flex h-7 w-full items-center rounded-4 px-2 text-base',
                     ]"
                     @click="item.onClick"
                   >
@@ -87,7 +87,8 @@
 
 <script setup>
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/vue";
-import { Popover, Button, FeatherIcon } from "frappe-ui";
+import {Popover, Button} from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { computed, useSlots } from "vue";
 import { useRouter } from "vue-router";
 

@@ -17,8 +17,8 @@
       </Button>
     </template>
   </Autocomplete>
-  <NestedPopover v-else>
-    <template #target="{ open }">
+  <Popover v-else bare :offset="8">
+    <template #trigger="{ open }">
       <Button v-if="sortValues.size > 1" :label="__('Sort')">
         <template v-if="hideLabel" #icon>
           <SortIcon class="h-4" />
@@ -66,9 +66,9 @@
         </Button>
       </div>
     </template>
-    <template #body="{ close }">
+    <template #default="{ close }">
       <div
-        class="my-2 rounded-lg border border-outline-gray-1 bg-surface-base shadow-xl"
+        class="my-2 rounded-6 border border-outline-gray-1 bg-surface-base shadow-xl"
       >
         <div class="min-w-60 p-2">
           <div
@@ -164,13 +164,13 @@
         </div>
       </div>
     </template>
-  </NestedPopover>
+  </Popover>
 </template>
 
 <script setup>
 import { __ } from "@/translation";
 import { computed, inject } from "vue";
-import { NestedPopover } from "frappe-ui";
+import { Popover } from "frappe-ui";
 import { useSortable } from "@vueuse/integrations/useSortable";
 import Autocomplete from "@/components/frappe-ui/Autocomplete.vue";
 import {

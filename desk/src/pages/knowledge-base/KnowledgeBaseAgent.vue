@@ -2,7 +2,7 @@
   <div class="flex flex-col">
     <LayoutHeader>
       <template #left-header>
-        <div class="text-lg-medium text-ink-gray-9">
+        <div class="text-md-medium text-ink-gray-9">
           {{ __("Knowledge Base") }}
         </div>
       </template>
@@ -64,11 +64,11 @@ import {
   Badge,
   Button,
   Dropdown,
-  FeatherIcon,
   createResource,
   toast,
   usePageMeta,
 } from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { computed, h, onMounted, reactive, ref } from "vue";
 import { __ } from "@/translation";
 import { useRouter } from "vue-router";

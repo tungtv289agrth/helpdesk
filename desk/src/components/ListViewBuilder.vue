@@ -145,21 +145,21 @@ import { formatTimeShort, getIcon } from "@/utils";
 import { useStorage } from "@vueuse/core";
 import { useTicketStatusStore } from "@/stores/ticketStatus";
 import { __ } from "@/translation";
-import {
-  createResource,
+import {  createResource,
   Dropdown,
-  FeatherIcon,
   frappeRequest,
+  LoadingIndicator,
+  dayjs,
+  toast,} from "frappe-ui";
+import {
   ListFooter,
   ListHeader,
   ListHeaderItem,
   ListRowItem,
   ListSelectBanner,
   ListView,
-  LoadingIndicator,
-  dayjs,
-  toast,
-} from "frappe-ui";
+} from "frappe-ui/experimental";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import {
   computed,
   h,

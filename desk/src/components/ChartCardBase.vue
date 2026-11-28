@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex flex-col w-full h-full rounded-md p-4"
+    class="flex flex-col w-full h-full rounded-5 p-4"
     :class="[orientation == 'horizontal' && 'pt-3']"
   >
     <slot name="title">
@@ -15,7 +15,7 @@
       <div class="flex items-end w-full gap-2">
         <slot name="text">
           <div
-            class="text-3xl-medium text-center text-ink-gray-8 whitespace-nowrap"
+            class="text-2xl-medium text-center text-ink-gray-8 whitespace-nowrap"
           >
             {{ text }}
           </div>
@@ -40,7 +40,7 @@
             </div>
             <template #item-label="{ item }">
               <div
-                class="data-[disabled]:cursor-not-allowed group flex w-full items-center rounded px-2 text-base focus:outline-none focus:bg-surface-gray-3 data-[highlighted]:bg-surface-gray-3 data-[state=open]:bg-surface-gray-3 whitespace-nowrap text-ink-gray-7 cursor-pointer justify-between"
+                class="data-[disabled]:cursor-not-allowed group flex w-full items-center rounded-4 px-2 text-base focus:outline-none focus:bg-surface-gray-3 data-[highlighted]:bg-surface-gray-3 data-[state=open]:bg-surface-gray-3 whitespace-nowrap text-ink-gray-7 cursor-pointer justify-between"
               >
                 <span>
                   {{ item.label }}
@@ -67,7 +67,7 @@
       <div class="flex items-end w-full gap-2 justify-between flex-1">
         <slot name="text">
           <span
-            class="text-3xl-medium text-center text-ink-gray-8 whitespace-nowrap"
+            class="text-2xl-medium text-center text-ink-gray-8 whitespace-nowrap"
           >
             {{ text }}
           </span>
@@ -96,7 +96,7 @@
           </div>
           <template #item-label="{ item }">
             <div
-              class="data-[disabled]:cursor-not-allowed group flex w-full items-center rounded px-2 text-base focus:outline-none focus:bg-surface-gray-3 data-[highlighted]:bg-surface-gray-3 data-[state=open]:bg-surface-gray-3 whitespace-nowrap text-ink-gray-7 cursor-pointer justify-between"
+              class="data-[disabled]:cursor-not-allowed group flex w-full items-center rounded-4 px-2 text-base focus:outline-none focus:bg-surface-gray-3 data-[highlighted]:bg-surface-gray-3 data-[state=open]:bg-surface-gray-3 whitespace-nowrap text-ink-gray-7 cursor-pointer justify-between"
             >
               <span>
                 {{ item.label }}
@@ -119,7 +119,11 @@
 <script setup lang="ts">
 import { __ } from "@/translation";
 import { EChartsOption } from "echarts";
-import { Dropdown, ECharts, FeatherIcon } from "frappe-ui";
+import { Dropdown } from "frappe-ui";
+import {
+  ECharts,
+} from "frappe-ui/experimental";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { computed, type PropType } from "vue";
 
 const props = defineProps({

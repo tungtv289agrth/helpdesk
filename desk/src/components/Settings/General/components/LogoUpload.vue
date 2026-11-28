@@ -4,7 +4,7 @@
   >
     <div class="flex flex-col sm:flex-row items-center gap-3.5">
       <div
-        class="flex items-center justify-center min-w-16 min-h-16 rounded-lg overflow-hidden border border-outline-gray-1"
+        class="flex items-center justify-center min-w-16 min-h-16 rounded-6 overflow-hidden border border-outline-gray-1"
       >
         <Avatar
           v-if="props.image"
@@ -57,7 +57,8 @@
 </template>
 
 <script setup lang="ts">
-import { Avatar, Button, FeatherIcon, FileUploader } from "frappe-ui";
+import {Avatar, Button, FileUploader} from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import ImageUpIcon from "~icons/lucide/image-up";
 
 const emit = defineEmits(["onUpload", "onRemove"]);

@@ -154,7 +154,7 @@
                 <template #default="{ openFileSelector, uploading }">
                   {{ void (isUploading = uploading) }}
                   <button
-                    class="flex rounded p-1 text-ink-gray-8 transition-colors focus-within:ring-0 hover:bg-surface-gray-3"
+                    class="flex rounded-4 p-1 text-ink-gray-8 transition-colors focus-within:ring-0 hover:bg-surface-gray-3"
                     @click="openFileSelector()"
                     :disabled="uploading"
                   >
@@ -168,7 +168,7 @@
                 </template>
               </FileUploader>
               <button
-                class="flex rounded p-1 text-ink-gray-8 transition-colors focus-within:ring-0 hover:bg-surface-gray-3"
+                class="flex rounded-4 p-1 text-ink-gray-8 transition-colors focus-within:ring-0 hover:bg-surface-gray-3"
                 @click="showSavedRepliesSelectorModal = true"
               >
                 <SavedReplyIcon class="h-4 w-4" />
@@ -228,7 +228,7 @@ import {
   toast,
 } from "frappe-ui";
 import { Editor, EditorContent, EditorFixedMenu } from "frappe-ui/editor";
-import { useOnboarding } from "frappe-ui/frappe";
+import { useOnboarding } from "@framework/ui";
 import {
   computed,
   nextTick,

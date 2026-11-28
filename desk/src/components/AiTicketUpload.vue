@@ -9,7 +9,7 @@
     >
       <div
         v-if="status === 'idle'"
-        class="pointer-events-none relative flex max-w-[300px] select-none items-start gap-1.5 rounded-lg bg-surface-gray-7 px-3.5 py-2.5 text-p-xs leading-relaxed text-ink-white shadow-xl"
+        class="pointer-events-none relative flex max-w-[300px] select-none items-start gap-1.5 rounded-6 bg-surface-gray-7 px-3.5 py-2.5 text-p-xs leading-relaxed text-ink-white shadow-xl"
       >
         <LucideSparkles class="mt-0.5 size-3.5 shrink-0" />
         <span>
@@ -25,14 +25,14 @@
       </div>
       <div
         v-else-if="status === 'working'"
-        class="pointer-events-none flex select-none items-center gap-2 rounded-lg border border-outline-gray-2 bg-surface-white px-3.5 py-2 text-p-sm text-ink-gray-7 shadow-xl"
+        class="pointer-events-none flex select-none items-center gap-2 rounded-6 border border-outline-gray-2 bg-surface-white px-3.5 py-2 text-p-sm text-ink-gray-7 shadow-xl"
       >
         <Spinner class="shrink-0 text-ink-gray-5" />
         {{ workingText }}
       </div>
       <div
         v-else-if="status === 'error'"
-        class="pointer-events-none flex select-none items-start gap-1.5 max-w-[340px] rounded-lg border border-outline-red-2 bg-surface-red-1 px-3.5 py-2 text-p-sm text-ink-red-3 shadow-xl"
+        class="pointer-events-none flex select-none items-start gap-1.5 max-w-[340px] rounded-6 border border-outline-red-2 bg-surface-red-1 px-3.5 py-2 text-p-sm text-ink-red-3 shadow-xl"
       >
         <LucideTriangleAlert class="mt-0.5 size-4 shrink-0" />
         <span>{{ errorMessage }}</span>

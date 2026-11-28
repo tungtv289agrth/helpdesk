@@ -4,7 +4,6 @@ import {
   Button,
   Dialog,
   ErrorMessage,
-  FeatherIcon,
   FormControl,
   frappeRequest,
   FrappeUI,
@@ -13,13 +12,14 @@ import {
   toast,
   Tooltip,
 } from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { createPinia } from "pinia";
 import App from "./App.vue";
-import { spritePlugin } from "frappe-ui/icons";
+import { spritePlugin } from "frappe-ui/experimental";
 import { createDialog } from "./components/dialogs";
 import "./index.css";
 import { router } from "./router";
-import { telemetryPlugin } from "frappe-ui/frappe";
+import { telemetryPlugin } from "@framework/ui";
 import { isCustomerPortal } from "@/utils";
 import { translationPlugin } from "./translation";
 import CircleAlert from "~icons/lucide/circle-alert";

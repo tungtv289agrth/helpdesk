@@ -22,7 +22,7 @@
 
               <template #body-main>
                 <div
-                  class="text-sm text-ink-gray-6 p-2.5 bg-surface-base rounded-md max-w-[30rem] whitespace-pre-wrap leading-5"
+                  class="text-sm text-ink-gray-6 p-2.5 bg-surface-base rounded-5 max-w-[30rem] whitespace-pre-wrap leading-5"
                 >
                   <span class="text-p-base">
                     {{
@@ -32,13 +32,13 @@
                   <ul class="list-disc ps-4 mt-1 space-y-1">
                     <li>
                       {{ __("Ticket must be Open or Paused.") }}
-                      <code class="bg-surface-gray-2 rounded-md px-1 py-0.5">
+                      <code class="bg-surface-gray-2 rounded-5 px-1 py-0.5">
                         {{ __("status_category in ['Open', 'Paused']") }}</code
                       >
                     </li>
                     <li>
                       {{ __("Ticket must not already be merged.") }}
-                      <code class="bg-surface-gray-2 rounded-md px-1 py-0.5">
+                      <code class="bg-surface-gray-2 rounded-5 px-1 py-0.5">
                         {{ __("is_merged === 0") }}</code
                       >
                     </li>
@@ -76,7 +76,7 @@
         />
         <!-- banner -->
         <div
-          class="flex items-center gap-2 rounded-md p-2 ring-1 ring-outline-elevation-2"
+          class="flex items-center gap-2 rounded-5 p-2 ring-1 ring-outline-elevation-2"
         >
           <TriangleAlert
             class="h-6 w-5 w-min-5 w-max-5 min-h-5 max-w-5 text-ink-yellow-5"

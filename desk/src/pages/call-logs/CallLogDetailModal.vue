@@ -4,7 +4,7 @@
       <div class="bg-surface-elevation-2 px-4 pb-6 pt-5 sm:px-6">
         <div class="mb-5 flex items-center justify-between">
           <div>
-            <h3 class="text-3xl-semibold leading-6 text-ink-gray-9">
+            <h3 class="text-2xl-semibold leading-6 text-ink-gray-9">
               {{ __("Call Details") }}
             </h3>
           </div>
@@ -98,7 +98,8 @@ import ContactsIcon from "@/components/icons/ContactsIcon.vue";
 import CalendarIcon from "@/components/icons/CalendarIcon.vue";
 import CheckCircleIcon from "@/components/icons/CheckCircleIcon.vue";
 import TicketIcon from "@/components/icons/TicketIcon.vue";
-import { FeatherIcon, Avatar, Tooltip, createResource, dayjs } from "frappe-ui";
+import {Avatar, Tooltip, createResource, dayjs} from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { computed, h, nextTick, ref, watch } from "vue";
 import { formatDate } from "@vueuse/core";
 import { timeAgo } from "@/utils";

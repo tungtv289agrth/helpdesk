@@ -29,7 +29,7 @@
     </template>
     <template #body="{ close }">
       <div
-        class="my-2 rounded-lg border border-outline-gray-1 bg-surface-white shadow-xl"
+        class="my-2 rounded-6 border border-outline-gray-1 bg-surface-white shadow-xl"
       >
         <div class="min-w-72 p-2 sm:min-w-[400px]">
           <div
@@ -170,11 +170,11 @@ import {
   DatePicker,
   DateRangePicker,
   DateTimePicker,
-  FeatherIcon,
   FormControl,
   Popover,
   Tooltip,
 } from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import Autocomplete from "@/components/frappe-ui/Autocomplete.vue";
 import { computed, h, inject } from "vue";
 import { __ } from "@/translation";

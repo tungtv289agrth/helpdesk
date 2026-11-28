@@ -1,11 +1,11 @@
 <template>
-  <div class="p-6.5 px-5 rounded-xl border border-outline-gray-2">
+  <div class="p-6.5 px-5 rounded-7 border border-outline-gray-2">
     <div class="mb-6.5 flex justify-between items-center">
       <div class="ms-1">
         <Popover v-if="startYear !== endYear">
           <template #target="{ togglePopover }">
             <Button
-              class="flex items-center gap-2 text-2xl-semibold cursor-pointer select-none"
+              class="flex items-center gap-2 text-xl-semibold cursor-pointer select-none"
               variant="ghost"
               @click="togglePopover"
               :label="currentYear + ''"
@@ -35,7 +35,7 @@
         </Popover>
         <div
           v-else
-          class="flex items-center gap-2 px-2 text-2xl-semibold select-none"
+          class="flex items-center gap-2 px-2 text-xl-semibold select-none"
         >
           {{ startYear }}
         </div>

@@ -3,7 +3,7 @@
     <div class="flex items-center gap-4">
 <span class="w-[150px] shrink-0 text-p-sm text-ink-gray-5">{{ __("Status") }}</span>
       <span
-        class="flex-1 truncate rounded border border-outline-gray-2 bg-surface-base px-2 py-1 text-p-sm text-ink-gray-9"
+        class="flex-1 truncate rounded-4 border border-outline-gray-2 bg-surface-base px-2 py-1 text-p-sm text-ink-gray-9"
       >
         {{ ticket.data.status }}
       </span>
@@ -12,7 +12,7 @@
     <div class="flex items-center gap-4">
 <span class="w-[150px] shrink-0 text-p-sm text-ink-gray-5">{{ __("Priority") }}</span>
       <span
-        class="flex-1 truncate rounded border border-outline-gray-2 bg-surface-base px-2 py-1 text-p-sm text-ink-gray-9"
+        class="flex-1 truncate rounded-4 border border-outline-gray-2 bg-surface-base px-2 py-1 text-p-sm text-ink-gray-9"
       >
         {{ __(ticket.data.priority) }}
       </span>
@@ -36,7 +36,7 @@
       />
       <span
         v-else
-        class="flex-1 truncate rounded border border-outline-gray-2 bg-surface-base px-2 py-1 text-p-sm text-ink-gray-9"
+        class="flex-1 truncate rounded-4 border border-outline-gray-2 bg-surface-base px-2 py-1 text-p-sm text-ink-gray-9"
       >
         {{ dayjs.tz(data.value).fromNow() }}
       </span>
@@ -51,7 +51,7 @@
         field.label
       }}</span>
       <span
-        class="flex-1 truncate rounded border border-outline-gray-2 bg-surface-base px-2 py-1 text-p-sm"
+        class="flex-1 truncate rounded-4 border border-outline-gray-2 bg-surface-base px-2 py-1 text-p-sm"
         :class="
           ticket.data[field.fieldname] ? 'text-ink-gray-9' : 'text-ink-gray-4'
         "

@@ -37,7 +37,7 @@
     </div>
     <div
       :id="`comment-${name}`"
-      class="rounded-md bg-surface-gray-1 transition-colors px-3 py-[6px] pt-1"
+      class="rounded-5 bg-surface-gray-1 transition-colors px-3 py-[6px] pt-1"
       @keydown.ctrl.enter.capture.stop="handleSaveComment"
       @keydown.meta.enter.capture.stop="handleSaveComment"
     >
@@ -96,13 +96,13 @@
           </template>
           <template #body>
             <div
-              class="bg-surface-base rounded-lg shadow-lg p-2 border border-outline-gray-2"
+              class="bg-surface-base rounded-6 shadow-lg p-2 border border-outline-gray-2"
             >
               <div class="grid grid-cols-6 gap-2">
                 <button
                   v-for="emoji in emojiList"
                   :key="emoji"
-                  class="size-6 flex items-center justify-center rounded hover:bg-surface-gray-2 text-lg transition-colors"
+                  class="size-6 flex items-center justify-center rounded-4 hover:bg-surface-gray-2 text-md transition-colors"
                   @click="handleReaction(emoji)"
                 >
                   {{ emoji }}
@@ -116,7 +116,7 @@
           <Tooltip>
             <template #body>
               <div
-                class="bg-surface-gray-10 px-2 py-1 text-center text-p-xs text-ink-base shadow-xl rounded"
+                class="bg-surface-gray-10 px-2 py-1 text-center text-p-xs text-ink-base shadow-xl rounded-4"
               >
                 <span v-for="(user, idx) in reaction.users" :key="user.user"
                   >{{ user.full_name

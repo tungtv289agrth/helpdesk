@@ -39,7 +39,7 @@
       <template #body="{ isOpen }">
         <div v-show="isOpen" class="min-w-[--reka-popper-anchor-width]">
           <div
-            class="mt-1 rounded-lg bg-surface-elevation-2 py-1 text-base shadow-2xl"
+            class="mt-1 rounded-6 bg-surface-elevation-2 py-1 text-base shadow-2xl"
           >
             <div class="relative px-1.5 pt-0.5">
               <ComboboxInput
@@ -87,7 +87,7 @@
                 >
                   <li
                     :class="[
-                      'flex items-center rounded px-2.5 py-1.5 text-base cursor-pointer',
+                      'flex items-center rounded-4 px-2.5 py-1.5 text-base cursor-pointer',
                       { 'bg-surface-gray-2': active },
                     ]"
                   >
@@ -106,7 +106,7 @@
               </div>
               <li
                 v-if="groups.length == 0"
-                class="mt-1.5 rounded-md px-2.5 py-1.5 text-base text-ink-gray-5"
+                class="mt-1.5 rounded-5 px-2.5 py-1.5 text-base text-ink-gray-5"
               >
                 No results found
               </li>
@@ -134,7 +134,8 @@ import {
   ComboboxOptions,
   ComboboxOption,
 } from "@headlessui/vue";
-import { Popover, Button, FeatherIcon } from "frappe-ui";
+import {Popover, Button} from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { ref, computed, useAttrs, useSlots, watch, nextTick } from "vue";
 
 const props = defineProps({
@@ -253,10 +254,10 @@ const textColor = computed(() => {
 
 const inputClasses = computed(() => {
   let sizeClasses = {
-    sm: "text-base rounded h-7",
-    md: "text-base rounded h-8",
-    lg: "text-lg rounded-md h-10",
-    xl: "text-2xl rounded-md h-10",
+    sm: "text-base rounded-4 h-7",
+    md: "text-base rounded-4 h-8",
+    lg: "text-md rounded-5 h-10",
+    xl: "text-xl rounded-5 h-10",
   }[props.size];
 
   let paddingClasses = {

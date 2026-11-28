@@ -2,17 +2,17 @@ import { useAuthStore } from "@/stores/auth";
 import type { DropdownOption } from "@/types";
 import { useClipboard } from "@vueuse/core";
 import {
-  FeatherIcon,
   call,
   dayjs,
   dayjsLocal,
   toast,
   useFileUpload,
 } from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { h, ref } from "vue";
 import zod from "zod";
 import LucideBrushCleaning from "~icons/lucide/brush-cleaning";
-import { Icon } from "frappe-ui/icons";
+import { Icon } from "frappe-ui/experimental";
 import { getMeta } from "./stores/meta";
 import { __ } from "./translation";
 
@@ -465,7 +465,7 @@ export function TemplateOption({ active, option, variant, icon, onClick }) {
     {
       class: [
         active ? "bg-surface-gray-2" : "text-ink-gray-8",
-        "group flex w-full gap-2 items-center rounded-md px-2 py-2 text-base hover:bg-surface-gray-3",
+        "group flex w-full gap-2 items-center rounded-5 px-2 py-2 text-base hover:bg-surface-gray-3",
         variant == "danger" ? "text-ink-red-6 hover:bg-ink-red-1" : "",
       ],
       onClick: onClick,

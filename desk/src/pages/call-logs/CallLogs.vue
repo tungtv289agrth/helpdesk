@@ -2,7 +2,7 @@
   <div class="flex flex-col">
     <LayoutHeader>
       <template #left-header>
-        <div class="text-lg-medium text-ink-gray-9">{{ __("Call Logs") }}</div>
+        <div class="text-md-medium text-ink-gray-9">{{ __("Call Logs") }}</div>
       </template>
       <template #right-header>
         <Button
@@ -41,7 +41,8 @@
 import LayoutHeader from "@/components/LayoutHeader.vue";
 import ListViewBuilder from "@/components/ListViewBuilder.vue";
 import { __ } from "@/translation";
-import { Avatar, Badge, Button, FeatherIcon, usePageMeta } from "frappe-ui";
+import {Avatar, Badge, Button, usePageMeta} from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { computed, h, ref } from "vue";
 import CallLogDetailModal from "./CallLogDetailModal.vue";
 import CallLogModal from "./CallLogModal.vue";

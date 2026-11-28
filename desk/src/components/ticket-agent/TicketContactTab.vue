@@ -10,7 +10,7 @@
           size="2xl"
         />
         <div class="flex gap-2 items-center">
-          <p class="text-ink-gray-8 font-medium text-xl max-w-full truncate">
+          <p class="text-ink-gray-8 font-medium text-lg max-w-full truncate">
             {{ contact.data.name }}
           </p>
           <ExternalLinkIcon
@@ -108,7 +108,7 @@
                   </span>
                 </p>
                 <p
-                  class="px-1.5 py-[3px] text-sm rounded-sm max-w-[80px] text-center truncate h-5"
+                  class="px-1.5 py-[3px] text-sm rounded-1 max-w-[80px] text-center truncate h-5"
                   :class="getStatusColor(ticket.status)"
                 >
                   {{ __(ticket.status) }}

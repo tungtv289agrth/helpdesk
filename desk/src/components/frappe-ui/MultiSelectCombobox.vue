@@ -23,7 +23,7 @@
               {{ $props.label }}
             </label>
             <button
-              class="flex h-7 w-full items-center justify-between gap-2 rounded bg-surface-gray-2 py-1 px-2 transition-colors hover:bg-surface-gray-3 focus:ring-2 focus:ring-outline-gray-3"
+              class="flex h-7 w-full items-center justify-between gap-2 rounded-4 bg-surface-gray-2 py-1 px-2 transition-colors hover:bg-surface-gray-3 focus:ring-2 focus:ring-outline-gray-3"
               :class="[
                 isComboboxOpen ? 'bg-surface-gray-3' : '',
                 $props.buttonClasses,
@@ -65,7 +65,7 @@
       <template #body="{ isOpen, togglePopover }">
         <div v-show="isOpen">
           <div
-            class="relative mt-1 overflow-hidden rounded-lg bg-surface-base text-base shadow-2xl"
+            class="relative mt-1 overflow-hidden rounded-6 bg-surface-base text-base shadow-2xl"
             :class="bodyClasses"
           >
             <ComboboxOptions
@@ -113,7 +113,7 @@
                   >
                     <li
                       :class="[
-                        'flex h-7 cursor-pointer items-center justify-between rounded px-2.5 text-base',
+                        'flex h-7 cursor-pointer items-center justify-between rounded-4 px-2.5 text-base',
                         { 'bg-surface-gray-2': active },
                       ]"
                     >
@@ -165,7 +165,7 @@
               </div>
               <li
                 v-if="groups.length == 0"
-                class="rounded-md px-2.5 py-1.5 text-base text-ink-gray-5"
+                class="rounded-5 px-2.5 py-1.5 text-base text-ink-gray-5"
               >
                 No results found
               </li>

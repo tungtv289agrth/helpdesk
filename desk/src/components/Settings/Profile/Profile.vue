@@ -63,7 +63,7 @@
               </div>
               <div class="flex flex-col gap-0.5 min-w-0">
                 <div v-if="!editName" class="flex items-center gap-1">
-                  <span class="text-lg font-semibold text-ink-gray-9 truncate">
+                  <span class="text-md font-semibold text-ink-gray-9 truncate">
                     {{ user?.doc?.full_name }}
                   </span>
                 </div>

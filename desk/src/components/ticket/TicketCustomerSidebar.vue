@@ -4,16 +4,16 @@
     <div class="flex flex-col gap-4 pt-3 px-5 py-3 border-b">
       <!-- ticket id -->
       <div
-        class="flex items-center justify-between rounded-lg bg-surface-gray-1 px-4 py-3 cursor-pointer transition-colors hover:bg-surface-gray-2 group"
+        class="flex items-center justify-between rounded-6 bg-surface-gray-1 px-4 py-3 cursor-pointer transition-colors hover:bg-surface-gray-2 group"
         @click="copyToClipboard(ticket.data.name, __('Ticket #{0} copied', [ticket.data.name]))"
       >
         <div class="flex items-center gap-3">
-          <div class="flex size-8 items-center justify-center rounded-md bg-surface-gray-2 text-ink-gray-6 group-hover:bg-surface-gray-3">
+          <div class="flex size-8 items-center justify-center rounded-5 bg-surface-gray-2 text-ink-gray-6 group-hover:bg-surface-gray-3">
             <LucideHash class="size-4" />
           </div>
           <div class="flex flex-col">
             <span class="text-xs text-ink-gray-5">{{ __("Ticket ID") }}</span>
-            <span class="text-lg font-semibold text-ink-gray-9">{{ ticket.data.name }}</span>
+            <span class="text-md font-semibold text-ink-gray-9">{{ ticket.data.name }}</span>
           </div>
         </div>
         <div class="flex items-center gap-1.5 text-xs text-ink-gray-5 opacity-0 group-hover:opacity-100 transition-opacity">

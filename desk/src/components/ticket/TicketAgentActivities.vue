@@ -100,10 +100,10 @@
     </div>
     <div
       v-else
-      class="h-screen flex flex-col items-center justify-center gap-3 text-2xl-medium text-ink-gray-4"
+      class="h-screen flex flex-col items-center justify-center gap-3 text-xl-medium text-ink-gray-4"
     >
       <component :is="emptyTextIcon" class="h-7.5 w-7.5" />
-      <span class="text-lg-medium text-ink-gray-8">{{ __(emptyText) }}</span>
+      <span class="text-md-medium text-ink-gray-8">{{ __(emptyText) }}</span>
     </div>
   </FadedScrollableDiv>
 </template>
@@ -124,7 +124,8 @@ import {
 import { useUserStore } from "@/stores/user";
 import { TicketActivity } from "@/types";
 import { isElementInViewport } from "@/utils";
-import { Avatar, FeatherIcon } from "frappe-ui";
+import {Avatar} from "frappe-ui";
+import FeatherIcon from "@/components/FeatherIcon.vue";
 import { PropType, computed, h, inject, nextTick, onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import FeedbackBox from "../ticket-agent/FeedbackBox.vue";
