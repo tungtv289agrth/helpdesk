@@ -33,6 +33,7 @@ share/python-wheels/
 .claude-flow
 .claude
 .claude-worktrees
+.opencode
 CLAUDE.md
 
 
