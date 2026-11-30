@@ -7,7 +7,7 @@
             {{ __("Reviews") }}
           </div>
           <TabButtons
-            :buttons="chartTabs"
+            :options="chartTabs"
             v-model="currentTab"
             class="sm:hidden z-20"
           />
@@ -22,7 +22,7 @@
               {{ __("Reviews") }}
             </div>
             <TabButtons
-              :buttons="chartTabs"
+              :options="chartTabs"
               v-model="currentTab"
               class="sm:hidden"
             />

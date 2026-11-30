@@ -86,6 +86,7 @@
             @update:modelValue="changeTabTo"
             class="[&_[role='tab']]:px-0 [&_[role='tablist']]:px-3 [&_[role='tablist']]:gap-7.5"
           >
+            <template #tab-label="{ tab }">{{ tab.label }}</template>
             <template #tab-panel="{ tab }">
               <div v-if="tab.name === 'details'">
                 <!-- ticket contact info -->
@@ -470,7 +471,7 @@ const dropdownOptions = computed(() =>
 );
 
 const tabs: ComputedRef<TabObject[]> = computed(() => {
-  const _tabs = [
+  const _tabs: Omit<TabObject, "value">[] = [
     {
       name: "details",
       label: __("Details"),
@@ -501,7 +502,7 @@ const tabs: ComputedRef<TabObject[]> = computed(() => {
       icon: PhoneIcon,
     });
   }
-  return _tabs;
+  return _tabs.map((tab, value) => ({ ...tab, value }));
 });
 
 const { tabIndex, changeTabTo } = useActiveTabManager(tabs);

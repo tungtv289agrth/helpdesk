@@ -388,6 +388,8 @@ export type TicketTab = "activity" | "email" | "comment" | "details" | "call";
 
 export interface TabObject {
   name: TicketTab;
+  // frappe-ui v1 `Tabs` selects a panel by `value`, not by array position.
+  value: number;
   label: string;
   icon: Component;
   condition?: () => boolean;

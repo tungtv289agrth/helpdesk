@@ -8,7 +8,7 @@
         </Tooltip>
       </div>
       <div class="w-max">
-        <TabButtons :buttons="chartTabs" v-model="currentTab" />
+        <TabButtons :options="chartTabs" v-model="currentTab" />
       </div>
     </div>
     <div class="flex flex-col mt-5 grow overflow-auto hide-scrollbar">

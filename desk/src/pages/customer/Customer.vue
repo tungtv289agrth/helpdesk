@@ -46,22 +46,16 @@
           :tabs="tabs"
           class="tabs-sticky-header [&_[role='tablist']]:!bg-surface-base max-sm:[&_[role='tablist']]:px-3"
         >
-          <template #tab-item="{ tab, selected }">
-            <button
-              class="group flex items-center gap-2 border-b border-transparent py-2 text-base text-ink-gray-5 duration-300 ease-in-out hover:text-ink-gray-9"
-              :class="{ 'text-ink-gray-9': selected }"
+          <template #tab-label="{ tab }">{{ __(tab.label) }}</template>
+          <template #tab-suffix="{ tab }">
+            <Badge
+              class="group-hover:bg-surface-gray-10 !bg-surface-gray-2 !text-ink-gray-7"
+              variant="solid"
+              theme="gray"
+              size="sm"
             >
-              <component :is="tab.icon" v-if="tab.icon" class="h-5" />
-              {{ __(tab.label) }}
-              <Badge
-                class="group-hover:bg-surface-gray-10 !bg-surface-gray-2 !text-ink-gray-7"
-                variant="solid"
-                theme="gray"
-                size="sm"
-              >
-                {{ tab.count }}
-              </Badge>
-            </button>
+              {{ tab.count }}
+            </Badge>
           </template>
           <template #tab-panel="{ tab }">
             <div class="p-5 flex flex-col flex-1 min-h-0">
@@ -142,22 +136,24 @@ const router = useRouter();
 const { isMobileView } = useScreenSize();
 const { ticketsListResource, ticketsCountResource } = getTicketListResource();
 
-const tabs = computed(() => [
-  {
-    label: __("Tickets"),
-    hash: "tickets",
-    count: ticketsCountResource.data ?? 0,
-    icon: h(TicketHashIcon, { class: "size-4" }),
-  },
-  {
-    label: __("Contacts"),
-    hash: "contacts",
-    count: customer.getContacts.loading
-      ? 0
-      : customer.getContacts.data?.length ?? 0,
-    icon: h(LucideSquareUser, { class: "size-4" }),
-  },
-]);
+const tabs = computed(() =>
+  [
+    {
+      label: __("Tickets"),
+      hash: "tickets",
+      count: ticketsCountResource.data ?? 0,
+      icon: h(TicketHashIcon, { class: "size-4" }),
+    },
+    {
+      label: __("Contacts"),
+      hash: "contacts",
+      count: customer.getContacts.loading
+        ? 0
+        : customer.getContacts.data?.length ?? 0,
+      icon: h(LucideSquareUser, { class: "size-4" }),
+    },
+  ].map((tab, value) => ({ ...tab, value }))
+);
 const { doc: customer, handleDelete } = useCustomer(props.id);
 provide(CustomerResourceSymbol, customer);
 

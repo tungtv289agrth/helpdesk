@@ -56,6 +56,7 @@
           :tabs="tabs"
           class="[&_[role='tablist']]:px-3"
         >
+          <template #tab-label="{ tab }">{{ tab.label }}</template>
           <template #tab-panel="{ tab }">
             <div v-if="tab.name === 'details'" class="flex flex-col">
               <TicketCustomerTemplateFields />
@@ -199,10 +200,12 @@ const { $dialog, $socket } = globalStore();
 const isDismissed = ref(false);
 
 const activeTab = ref(0);
-const tabs = computed(() => [
-  { name: "activity", label: __("Activity"), icon: ActivityIcon },
-  { name: "details", label: __("Details"), icon: DetailsIcon },
-]);
+const tabs = computed(() =>
+  [
+    { name: "activity", label: __("Activity"), icon: ActivityIcon },
+    { name: "details", label: __("Details"), icon: DetailsIcon },
+  ].map((tab, value) => ({ ...tab, value }))
+);
 
 function getTodayKey() {
   return new Date().toISOString().split("T")[0];

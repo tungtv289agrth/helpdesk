@@ -5,6 +5,7 @@
     @update:modelValue="changeTabTo"
     class="[&_[role='tab']]:px-0 [&_[role='tablist']]:px-5 [&_[role='tablist']]:gap-7.5 [&_[role='tablist']]:flex-shrink-0 [&_[role='tabpanel'][data-state='active']]:flex-1"
   >
+    <template #tab-label="{ tab }">{{ tab.label }}</template>
     <template #tab-panel="{ tab }">
       <TicketAgentActivities
         v-if="Boolean(activities.data)"
@@ -77,7 +78,7 @@ const telephonyStore = useTelephonyStore();
 const { isCallingEnabled } = storeToRefs(telephonyStore);
 
 const tabs: ComputedRef<TabObject[]> = computed(() => {
-  const _tabs: TabObject[] = [
+  const _tabs: Omit<TabObject, "value">[] = [
     {
       name: "activity",
       label: __("Activity"),
@@ -102,7 +103,7 @@ const tabs: ComputedRef<TabObject[]> = computed(() => {
       icon: PhoneIcon,
     });
   }
-  return _tabs;
+  return _tabs.map((tab, value) => ({ ...tab, value }));
 });
 
 const { tabIndex, changeTabTo } = useActiveTabManager(tabs);
